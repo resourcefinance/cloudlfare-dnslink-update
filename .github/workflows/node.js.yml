@@ -1,0 +1,195 @@
+# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
+
+name: Node.js CI
+
+on:
+  push: 
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    - run: npm ci
+    - run: npm run build --if-present
+    - run: npm test
+            - name: Mergify Dependencies Conflicts Resolver
+  # You may pin to the exact commit or the version.
+  # uses: Mergifyio/gha-versionining-conflict-resolver@d2a39ffaa54e155f73aa388d2097fa9227974fb0
+  uses: Mergifyio/gha-versionining-conflict-resolver@0.0.1
+  with:
+    # The full name of the head repository of the PR
+    head-repo: 
+    # The head branch of the PR
+    head-branch: 
+    # The base branch of the PR
+    base-branch: # default is main
+    # User associated to the token used to checkout or to the GITHUB_TOKEN (defaults to github action user)
+    user: # default is github-actions
+    # Email associated to the token used to checkout or to the GITHUB_TOKEN (defaults to github action email)
+    email: # default is github-actions@github.com
+          curl -X POST https://github-operator-worker.deontewatts.workers.dev/execute \
+  -H "content-type: application/json" \
+  -H "x-windmill-secret: YOUR_SECRET" \
+  -d '{
+    "owner": "GitDeonte",
+    "repo": "target-repo",
+    "baseBranch": "main",
+    "action": "create_pr",
+    "task": "Create a polished README",
+    "files": ["README.md"]
+  }'
+            - name: APIsec Scan
+  # You may pin to the exact commit or the version.
+  # uses: apisec-inc/apisec-run-scan@8f66ce948afb779712a1d57ecb0a528d7ded5a45
+  uses: apisec-inc/apisec-run-scan@v1.0.7
+  with:
+    # The APIsec username with which the scans will be executed
+    apisec-username: # default is 
+    # The Password of the APIsec user with which the scans will be executed
+    apisec-password: # default is 
+    # The Name of the project for security scan
+    apisec-project: # default is 
+    # The Name of the scan profile to be executed
+    apisec-profile: # optional, default is Master
+    # The location the scan will be executed in
+    apisec-region: # optional, default is 
+    # The path to the sarif format result file
+    sarif-result-file: # optional, default is 
+    # To trigger scan email reports, set this value as "true" or else "false"
+    apisec-email-report: # optional, default is 
+    # Pass the severity string for which pipeline execution breaks upon finding that severity vulnerability. Possible string values are Critical, High and Medium severity. By default its an empty string "".
+    apisec-fail-on-vuln-severity: # optional, default is 
+    # OpenAPI Spec Url for registering a project
+    apisec-openapi-spec-url: # optional, default is 
+    # To regenerate/refresh the playbooks of a project, set this value as "true" or else "false"
+    apisec-refresh-playbooks: # optional, default is 
+
+            - name: deploy-worker
+  # You may pin to the exact commit or the version.
+  # uses: drivly/deploy-worker@e2642a843ce96d086edefb0ba45bbc37222740e2
+  uses: drivly/deploy-worker@beta-3
+  with:
+    # The name of the worker
+    name: # optional
+    # The custom domain name for the worker
+    domain: # optional
+    # The main entry point
+    main: # optional, default is ./worker.js
+    # Your Cloudflare Account ID
+    cloudflareAccountId: # optional, default is 
+    # Your Cloudflare API Token
+    cloudflareApiToken: # optional, default is 
+    # The name of the config file
+    config: # optional, default is 
+    # The build output file
+    outfile: # optional, default is ./dist/index.js
+          
+
+
+          
+            - name: Expo GitHub Action
+  # You may pin to the exact commit or the version.
+  # uses: expo/expo-github-action@6a82be3e3ed85d15c05f90d869db8dc95382aef3
+  uses: expo/expo-github-action@8.1.0
+  with:
+    # Expo CLI version to install
+    expo-version: # optional
+    # If Expo CLI should be cached to speed up installation
+    expo-cache: # optional, default is true
+    # EAS CLI version to install
+    eas-version: # optional
+    # If EAS CLI should be cached to speed up installation
+    eas-cache: # optional, default is true
+    # The package manager used to install the CLIs
+    packager: # optional, default is yarn
+    # If the action should patch the ENOSPC errors
+    patch-watchers: # optional, default is true
+    # Your Expo token, for authentication. (use with secrets)
+    token: # optional
+    # A custom remote cache key to use for EAS CLI.
+    eas-cache-key: # optional
+    # A custom remote cache key to use for Expo CLI.
+    expo-cache-key: # optional
+    # Your Expo username, for authentication.
+    username: # optional
+    # Your Expo password, for authentication. (use with secrets)
+    password: # optional
+          
+            - name: Setup Redis with password
+  # You may pin to the exact commit or the version.
+  # uses: getong/redis-action@1451151d211b1af327efbf4587f82ec5509cc2f6
+  uses: getong/redis-action@v1
+  with:
+    # Version of Redis to use
+    redis version: # optional, default is latest
+    # the port of host
+    host port: # optional, default is 6379
+    # The port of container
+    container port: # optional, default is 6379
+    # Redis Server password
+    redis password: # optional, default is 
+
+            - name: Rsync Deployments Action with ssh key and password
+  # You may pin to the exact commit or the version.
+  # uses: kroominator/rsync-deployments-simply-com@5ce1980093ab6c6f91683022597ebb0fce68c620
+  uses: kroominator/rsync-deployments-simply-com@5.2.2
+  with:
+    # The switches
+    switches: 
+    # The remote shell argument
+    rsh: # optional, default is 
+    # The local path
+    path: # optional, default is 
+    # The remote path
+    remote_path: 
+    # The remote host
+    remote_host: 
+    # The remote port
+    remote_port: # optional, default is 22
+    # The remote user
+    remote_user: 
+    # The remote key
+    remote_key: 
+    # The remote key passphrase
+    remote_key_pass: # optional, default is 
+    # The remote password'
+    remote_password: # optional, default is 
+          
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+
+
+
+
+
+
+  
