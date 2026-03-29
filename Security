@@ -1,0 +1,2 @@
+- name: Cloudflare DNSLink via Cloudflare API
+  uses: resourcefinance/cloudlfare-dnslink-update@v1.2
